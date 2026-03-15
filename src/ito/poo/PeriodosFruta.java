@@ -1,39 +1,40 @@
 package ito.poo;
 public class PeriodosFruta {
     private int tiempoDeCosecha;
-    private int cantidadEstimada;
+    private float cantidadEstimada;
     private float costoDeProduccion;
-    private float precioDeVenta;
 
-    public PeriodosFruta(int tiempoDeCosecha, int cantidadEstimada, float costoDeProduccion, float precioDeVenta) {
+    public PeriodosFruta(int tiempoDeCosecha, float cantidadEstimada, float costoDeProduccion) {
         this.tiempoDeCosecha = tiempoDeCosecha;
         this.cantidadEstimada = cantidadEstimada;
         this.costoDeProduccion = costoDeProduccion;
-        this.precioDeVenta = precioDeVenta;
     }
 
     public int getTiempoDeCosecha() {
         return tiempoDeCosecha;
     }
 
-    public int getCantidadEstimada() {
+    public float getCantidadEstimada() {
+
         return cantidadEstimada;
     }
 
     public float getCostoDeProduccion() {
+
         return costoDeProduccion;
     }
 
-    public float getPrecioDeVenta() {
-        return precioDeVenta;
+    public float calculatePrecioVenta() {
+        return costoDeProduccion * 1.3f;
     }
+
     public float calculateCostoTotal(float hectareas) {
+
         return cantidadEstimada * hectareas * costoDeProduccion;
     }
-    public float getGananciaEstimada(float hectareas) {
-        // (precio - costo) por tonelada * (cantidad total cosechada)
+    public float calculateGananciaEstimada(float hectareas) {
         float costoTotal = calculateCostoTotal(hectareas);
-        float ingresoTotal = cantidadEstimada * hectareas * precioDeVenta;
+        float ingresoTotal = cantidadEstimada * hectareas * calculatePrecioVenta();
         return ingresoTotal - costoTotal;
     }
     @Override
@@ -42,7 +43,6 @@ public class PeriodosFruta {
                 "tiempoDeCosecha=" + tiempoDeCosecha +
                 ", cantidadEstimada=" + cantidadEstimada +
                 ", costoDeProduccion=" + costoDeProduccion +
-                ", precioDeVenta=" + precioDeVenta +
                 '}';
     }
 
