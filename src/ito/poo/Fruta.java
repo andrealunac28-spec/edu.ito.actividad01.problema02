@@ -1,6 +1,9 @@
 package ito.poo;
+
 import java.util.ArrayList;
-public class Fruta {
+import java.util.Objects;
+
+public class Fruta implements Comparable<Fruta> {
     private String nombre;
     private float extensionDelTerreno;
     private ArrayList<PeriodosFruta> periodosDeProduccion;
@@ -20,7 +23,7 @@ public class Fruta {
     }
 
     public PeriodosFruta getPeriodo(int i) {
-        if (i>= 0 && i < periodosDeProduccion.size()) {
+        if (i >= 0 && i < periodosDeProduccion.size()) {
             return periodosDeProduccion.get(i);
         }
         return null;
@@ -39,6 +42,25 @@ public class Fruta {
     }
 
     @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+
+        Fruta fruta = (Fruta) obj;
+        return Objects.equals(nombre, fruta.nombre);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(nombre);
+    }
+
+    @Override
+    public int compareTo(Fruta o) {
+        return this.nombre.compareToIgnoreCase(o.nombre);
+    }
+
+    @Override
     public String toString() {
         return "Fruta {" +
                 "nombre='" + nombre + '\'' +
@@ -46,5 +68,4 @@ public class Fruta {
                 ", periodosDeProduccion=" + periodosDeProduccion +
                 '}';
     }
-
 }
